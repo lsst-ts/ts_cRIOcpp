@@ -1,5 +1,5 @@
 target_sources(cRIOcpp
-  PUBLIC
+  PRIVATE
     Application.cpp
     CSC.cpp
     CliApp.cpp
