@@ -1,5 +1,5 @@
 target_sources(cRIOcpp
-  PUBLIC
+  PRIVATE
     ILCBusList.cpp
     SensorMonitor.cpp
 )

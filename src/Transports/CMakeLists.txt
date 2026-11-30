@@ -1,5 +1,5 @@
 target_sources(cRIOcpp
-  PUBLIC
+  PRIVATE
     FPGASerialDevice.cpp
     PseudoSerialPort.cpp
     SimulatedTransport.cpp

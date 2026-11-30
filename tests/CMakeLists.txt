@@ -1,6 +1,3 @@
-#cmake_minimum_required(VERSION 3.23)
-#project(ts_cRIOcpp_tests LANGUAGES CXX)
-
 enable_testing()
 
 find_package(Catch2 REQUIRED)
@@ -15,7 +12,6 @@ target_include_directories(cRIOcpp_tests PUBLIC
 target_compile_options(cRIOcpp_tests
   PRIVATE
     -Wall -Wl,--gc-sections -fPIC -fdata-sections -ffunction-sections -DSPDLOG_USE_STD_FORMAT
-
 )
 
 target_link_options(cRIOcpp_tests
@@ -26,8 +22,7 @@ target_link_options(cRIOcpp_tests
 target_sources(cRIOcpp_tests
   PRIVATE
     TestFPGA.cpp
-    # TODO commented tests cannot be compiled/run. SSW-3080
-    # test_Alias.cpp
+    test_Alias.cpp
     test_Application.cpp
     # test_CSC.cpp
     test_CliApp.cpp
