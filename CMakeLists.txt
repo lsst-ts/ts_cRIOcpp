@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.23)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED YES)
 
 find_package(Git REQUIRED)
@@ -30,20 +30,23 @@ configure_file(
   "${CMAKE_CURRENT_BINARY_DIR}/include/cRIO/version.h"
 )
 
-include(GNUInstallDirs)
 install(
   FILES "${CMAKE_CURRENT_BINARY_DIR}/include/cRIO/version.h"
-  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/cRIO
 )
 
-add_library(cRIOcpp)
+add_library(cRIOcpp STATIC)
 
 find_package(spdlog REQUIRED)
-target_link_libraries(cRIOcpp PRIVATE spdlog::spdlog)
+find_package(yaml-cpp REQUIRED)
+
+# Use header-only spdlog - fix problems with -DSPDLOG_USE_STD_FORMAT, which is
+# usually lacking in system compiled library.
+target_link_libraries(cRIOcpp PUBLIC spdlog::spdlog_header_only yaml-cpp::yaml-cpp)
 
 target_compile_options(cRIOcpp
   PRIVATE
-  -Wall -Wl,--gc-sections -fPIC -fdata-sections -ffunction-sections
+    -Wall -Wl,--gc-sections -fPIC -fdata-sections -ffunction-sections -DSPDLOG_USE_STD_FORMAT
 )
 
 add_subdirectory(include)
@@ -65,3 +68,31 @@ if(Doxygen_FOUND)
 else()
   message(WARNING "Doxygen not found, cannot generate docs.")
 endif()
+
+include(GNUInstallDirs)
+
+install(
+  TARGETS cRIOcpp
+  EXPORT libcRIOcppTargets
+  FILE_SET HEADERS
+)
+
+install(
+  EXPORT libcRIOcppTargets
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libcRIOcpp
+  NAMESPACE cRIO::
+)
+
+include(CMakePackageConfigHelpers)
+
+write_basic_package_version_file(
+  ${CMAKE_CURRENT_BINARY_DIR}/libcRIOcppConfigVersion.cmake
+  COMPATIBILITY ExactVersion
+)
+
+install(
+  FILES
+    cmake/libcRIOcppConfig.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/libcRIOcppConfigVersion.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libcRIOcpp
+)

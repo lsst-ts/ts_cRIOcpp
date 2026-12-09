@@ -1,5 +1,5 @@
 target_sources(cRIOcpp
-  PUBLIC
+  PRIVATE
     Alias.cpp
     Path.cpp
 )
