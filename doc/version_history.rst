@@ -6,6 +6,16 @@ Version History
 
 .. towncrier release notes start
 
+v1.17.1 (2026-12-09)
+====================
+
+Other Changes and Additions
+---------------------------
+
+- Replace fmt::format with std::format, update to C++23 standard. (`SSW-3262 <https://rubinobs.atlassian.net//browse/SSW-3262>`_)
+- Add cmake install config. (`SSW-3279 <https://rubinobs.atlassian.net//browse/SSW-3279>`_)
+
+
 v1.17.0 (2026-11-25)
 ====================
 
